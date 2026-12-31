@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новогодний выбор для Бубы 🎄</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  body { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center; }
+  .container { max-width: 760px; width: 100%; background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); border-radius: 24px; padding: 26px 18px; box-shadow: 0 15px 35px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.15); }
+  h1 { font-size: 25px; margin-bottom: 10px; }
+  p.subtitle { color: #cbd5e1; margin-bottom: 20px; font-size: 15px; line-height: 1.4; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: rgba(255,255,255,0.12); border-radius: 18px; padding: 12px; cursor: pointer; transition: transform 0.2s, background 0.2s; border: 2px solid transparent; display: flex; flex-direction: column; align-items: center; }
+  .card:hover { transform: translateY(-3px); background: rgba(255,255,255,0.2); border-color: #38bdf8; }
+  .card img { width: 100%; height: 230px; object-fit: contain; border-radius: 12px; margin-bottom: 10px; background: #fff; padding: 6px; }
+  .card h3 { font-size: 17px; font-weight: 600; }
+  .btn { display: inline-block; background: #22c55e; color: #fff; text-decoration: none; padding: 14px 26px; border-radius: 12px; font-weight: bold; font-size: 16px; margin-top: 16px; border: none; cursor: pointer; transition: background 0.2s; }
+  .btn:hover { background: #16a34a; }
+  .btn-secondary { background: #3b82f6; margin: 14px 5px 0; }
+  .btn-secondary:hover { background: #2563eb; }
+  .progress { font-size: 14px; color: #94a3b8; margin-bottom: 8px; }
+  .winner-box { background: rgba(0,0,0,0.25); padding: 20px; border-radius: 18px; margin-top: 14px; }
+  .winner-img { width: 230px; height: 230px; object-fit: contain; border-radius: 14px; margin-bottom: 12px; background: #fff; padding: 8px; }
+  .phrase { font-size: 19px; font-weight: 600; color: #fde047; margin: 12px 0; line-height: 1.4; }
+  .badge-done { color: #4ade80; font-size: 13px; margin-top: 6px; font-weight: 600; }
+  .hint { font-size: 14px; color: #cbd5e1; background: rgba(255,255,255,0.08); padding: 10px 14px; border-radius: 12px; margin-top: 16px; }
+
+  .collage-stage { position: relative; width: 100%; max-width: 440px; height: 480px; margin: 16px auto; border-radius: 22px; overflow: hidden; background: radial-gradient(circle, #1e293b 0%, #0f172a 100%); border: 3px solid #fbbf24; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+  .collage-husband { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
+  .sticker { position: absolute; width: 125px; height: 125px; background: #fff; border-radius: 18px; padding: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.45); border: 2px solid #38bdf8; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.2s; }
+  .sticker img { width: 100%; height: 92px; object-fit: contain; }
+  .sticker span { font-size: 11px; color: #0f172a; font-weight: 700; margin-top: 2px; }
+  .pos-hoodies { top: 14px; left: 14px; transform: rotate(-5deg); }
+  .pos-bags { top: 14px; right: 14px; transform: rotate(5deg); }
+  .pos-jeans { bottom: 14px; left: 14px; transform: rotate(4deg); }
+  .pos-sneakers { bottom: 14px; right: 14px; transform: rotate(-4deg); }
+</style>
+</head>
+<body>
+
+<div class="container" id="app"></div>
+
+<script>
+function generateItems(prefix, label, count) {
+  const arr = [];
+  for (let i = 1; i <= count; i++) {
+    arr.push({ name: `${label} №${i}`, img: `${prefix}${i}.webp` });
+  }
+  return arr;
+}
+
+const data = {
+  sneakers: { title: "Кроссовки 👟", cover: "s1.webp", items: generateItems("s", "Кроссовки", 11) },
+  bags: { title: "Рюкзак / Сумка 🎒", cover: "b1.webp", items: generateItems("b", "Вариант", 11) },
+  hoodies: { title: "Худи / Свитшоты 🧥", cover: "h1.webp", items: generateItems("h", "Вариант", 8) },
+  jeans: { title: "Джинсы 👖", cover: "j1.webp", items: generateItems("j", "Джинсы", 3) },
+  husbandPhoto: "husband.webp"
+};
+
+let state = {
+  currentCategory: null,
+  currentIndex: 1,
+  champion: null,
+  winners: { sneakers: null, bags: null, hoodies: null, jeans: null }
+};
+
+const app = document.getElementById("app");
+
+function renderHome() {
+  const keys = Object.keys(state.winners);
+  const doneCount = keys.filter(k => state.winners[k] !== null).length;
+
+  let cardsHtml = keys.map(key => `
+    <div class="card" onclick="startTournament('${key}')">
+      <img src="${data[key].cover}" alt="${data[key].title}">
+      <h3>${data[key].title}</h3>
+      ${state.winners[key] ? `<div class="badge-done">✔ Выбрано: ${state.winners[key].name}</div>` : ''}
+    </div>
+  `).join('');
+
+  app.innerHTML = `
+    <h1>🎄 Что я хочу в Новом году?</h1>
+    <p class="subtitle">Выбирай категорию и отсеивай лишнее в турнире на вылет (пройдено: ${doneCount} из ${keys.length})</p>
+    <div class="grid">${cardsHtml}</div>
+    ${doneCount > 0 ? `<button class="btn" onclick="renderGrandFinal()">Примерить образ (${doneCount}/${keys.length}) 🎁</button>` : ''}
+  `;
+}
+
+function startTournament(category) {
+  state.currentCategory = category;
+  state.champion = data[category].items[0];
+  state.currentIndex = 1;
+  renderBattle();
+}
+
+function renderBattle() {
+  const list = data[state.currentCategory].items;
+  if (state.currentIndex >= list.length) {
+    state.winners[state.currentCategory] = state.champion;
+    renderCategoryWinner();
+    return;
+  }
+
+  const challenger = list[state.currentIndex];
+  app.innerHTML = `
+    <div class="progress">${data[state.currentCategory].title} • Раунд ${state.currentIndex} из ${list.length - 1}</div>
+    <h1>Что нравится больше?</h1>
+    <div class="grid">
+      <div class="card" onclick="pickWinner('champion')">
+        <img src="${state.champion.img}" alt="${state.champion.name}">
+        <h3>${state.champion.name}</h3>
+      </div>
+      <div class="card" onclick="pickWinner('challenger')">
+        <img src="${challenger.img}" alt="${challenger.name}">
+        <h3>${challenger.name}</h3>
+      </div>
+    </div>
+  `;
+}
+
+function pickWinner(choice) {
+  const list = data[state.currentCategory].items;
+  if (choice === 'challenger') {
+    state.champion = list[state.currentIndex];
+  }
+  state.currentIndex++;
+  renderBattle();
+}
+
+function renderCategoryWinner() {
+  const win = state.champion;
+  const keys = Object.keys(state.winners);
+  const allDone = keys.every(k => state.winners[k] !== null);
+
+  app.innerHTML = `
+    <h1>🎉 Твой фаворит определён!</h1>
+    <div class="winner-box">
+      <img src="${win.img}" class="winner-img" alt="${win.name}">
+      <h2>${win.name}</h2>
+      <p class="phrase">В этих вещах ты будешь сиять как звездочка! ⭐</p>
+    </div>
+    <div>
+      <button class="btn btn-secondary" onclick="renderHome()">К выбору категорий ⬅</button>
+      ${allDone ? `<button class="btn" onclick="renderGrandFinal()">Примерить весь образ ✨</button>` : ''}
+    </div>
+  `;
+}
+
+function renderGrandFinal() {
+  const keys = Object.keys(state.winners);
+  let stickersHtml = keys.map(key => {
+    const item = state.winners[key];
+    if (!item) return '';
+    return `
+      <div class="sticker pos-${key}">
+        <img src="${item.img}" alt="${item.name}">
+        <span>${item.name}</span>
+      </div>
+    `;
+  }).join('');
+
+  app.innerHTML = `
+    <h1>🎅 Новогодний лук Бубы готов!</h1>
+    <p class="phrase">Эти вещи достойны тебя! ✨</p>
+    <div class="collage-stage">
+      <img src="${data.husbandPhoto}" class="collage-husband" alt="Буба">
+      ${stickersHtml}
+    </div>
+    <div class="hint">📸 Сделай скриншот этого экрана и отправь Деду Морозу (то есть мне), чтобы подарки поскорее оказались под ёлкой!</div>
+    <div>
+      <button class="btn btn-secondary" onclick="renderHome()">Довыбрать категории</button>
+      <button class="btn btn-secondary" onclick="resetAll()">Пройти заново 🔄</button>
+    </div>
+  `;
+}
+
+function resetAll() {
+  state.winners = { sneakers: null, bags: null, hoodies: null, jeans: null };
+  renderHome();
+}
+
+renderHome();
+</script>
+</body>
+</html>
