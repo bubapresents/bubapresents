@@ -27,16 +27,16 @@
   .badge-done { color: #4ade80; font-size: 13px; margin-top: 6px; font-weight: 600; }
   .hint { font-size: 14px; color: #cbd5e1; background: rgba(255,255,255,0.08); padding: 10px 14px; border-radius: 12px; margin-top: 16px; }
 
-  /* Сцена для вырезанного фото мужа строго по центру */
-  .collage-stage { position: relative; width: 100%; max-width: 440px; height: 530px; margin: 16px auto; border-radius: 22px; overflow: hidden; background: radial-gradient(circle at 50% 45%, #334155 0%, #0f172a 100%); border: 3px solid #fbbf24; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
-  .collage-husband { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 92%; width: auto; max-width: none; object-fit: contain; z-index: 1; }
+  /* Прозрачная сцена в цвет основного фона сайта без рамки */
+  .collage-stage { position: relative; width: 100%; max-width: 440px; height: 530px; margin: 10px auto; background: transparent; border: none; }
+  .collage-husband { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 94%; width: auto; max-width: none; object-fit: contain; z-index: 1; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.45)); }
   .sticker { position: absolute; width: 115px; height: 115px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.45); border: 2px solid #38bdf8; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
   .sticker img { width: 100%; height: 84px; object-fit: contain; }
   .sticker span { font-size: 11px; color: #0f172a; font-weight: 700; margin-top: 2px; }
-  .pos-hoodies { top: 12px; left: 12px; transform: rotate(-5deg); }
-  .pos-bags { top: 12px; right: 12px; transform: rotate(5deg); }
-  .pos-jeans { bottom: 12px; left: 12px; transform: rotate(4deg); }
-  .pos-sneakers { bottom: 12px; right: 12px; transform: rotate(-4deg); }
+  .pos-hoodies { top: 10px; left: 8px; transform: rotate(-5deg); }
+  .pos-bags { top: 10px; right: 8px; transform: rotate(5deg); }
+  .pos-jeans { bottom: 10px; left: 8px; transform: rotate(4deg); }
+  .pos-sneakers { bottom: 10px; right: 8px; transform: rotate(-4deg); }
 </style>
 </head>
 <body>
@@ -77,7 +77,7 @@ const data = {
     winPhrase: "Сидят как влитые (даже без примерки)! Главный хит твоего гардероба! 😎👖",
     items: generateItems("j", "Джинсы", 3) 
   },
-  husbandPhoto: "husband3.webp"
+  husbandPhoto: "husband3.png"
 };
 
 let state = {
