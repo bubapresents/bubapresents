@@ -27,15 +27,15 @@
   .badge-done { color: #4ade80; font-size: 13px; margin-top: 6px; font-weight: 600; }
   .hint { font-size: 14px; color: #cbd5e1; background: rgba(255,255,255,0.08); padding: 10px 14px; border-radius: 12px; margin-top: 16px; }
 
-  .collage-stage { position: relative; width: 100%; max-width: 440px; height: 480px; margin: 16px auto; border-radius: 22px; overflow: hidden; background: radial-gradient(circle, #1e293b 0%, #0f172a 100%); border: 3px solid #fbbf24; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
-  .collage-husband { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; }
-  .sticker { position: absolute; width: 125px; height: 125px; background: #fff; border-radius: 18px; padding: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.45); border: 2px solid #38bdf8; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.2s; }
-  .sticker img { width: 100%; height: 92px; object-fit: contain; }
+  .collage-stage { position: relative; width: 100%; max-width: 440px; height: 530px; margin: 16px auto; border-radius: 22px; overflow: hidden; background: radial-gradient(circle, #1e293b 0%, #0f172a 100%); border: 3px solid #fbbf24; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+  .collage-husband { width: 100%; height: 100%; object-fit: cover; object-position: 34% 85%; transform: scale(1.12); transform-origin: 34% 85%; }
+  .sticker { position: absolute; width: 115px; height: 115px; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.45); border: 2px solid #38bdf8; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
+  .sticker img { width: 100%; height: 84px; object-fit: contain; }
   .sticker span { font-size: 11px; color: #0f172a; font-weight: 700; margin-top: 2px; }
-  .pos-hoodies { top: 14px; left: 14px; transform: rotate(-5deg); }
-  .pos-bags { top: 14px; right: 14px; transform: rotate(5deg); }
-  .pos-jeans { bottom: 14px; left: 14px; transform: rotate(4deg); }
-  .pos-sneakers { bottom: 14px; right: 14px; transform: rotate(-4deg); }
+  .pos-hoodies { top: 12px; left: 12px; transform: rotate(-5deg); }
+  .pos-bags { top: 12px; right: 12px; transform: rotate(5deg); }
+  .pos-jeans { bottom: 12px; left: 12px; transform: rotate(4deg); }
+  .pos-sneakers { bottom: 12px; right: 12px; transform: rotate(-4deg); }
 </style>
 </head>
 <body>
@@ -52,10 +52,30 @@ function generateItems(prefix, label, count) {
 }
 
 const data = {
-  sneakers: { title: "Кроссовки 👟", cover: "s1.webp", items: generateItems("s", "Кроссовки", 11) },
-  bags: { title: "Рюкзак / Сумка 🎒", cover: "b1.webp", items: generateItems("b", "Вариант", 11) },
-  hoodies: { title: "Худи / Свитшоты 🧥", cover: "h1.webp", items: generateItems("h", "Вариант", 8) },
-  jeans: { title: "Джинсы 👖", cover: "j1.webp", items: generateItems("j", "Джинсы", 3) },
+  sneakers: { 
+    title: "Кроссовки 👟", 
+    cover: "s1.webp", 
+    winPhrase: "В этих кроссовках ты будешь сиять как звездочка и убегать от всех проблем в 2027-м! ⭐👟",
+    items: generateItems("s", "Кроссовки", 11) 
+  },
+  bags: { 
+    title: "Рюкзак / Сумка 🎒", 
+    cover: "b1.webp", 
+    winPhrase: "Идеальный спутник для твоих больших планов и новых путешествий в Новом году! 🎒✨",
+    items: generateItems("b", "Вариант", 11) 
+  },
+  hoodies: { 
+    title: "Худи / Свитшоты 🧥", 
+    cover: "h1.webp", 
+    winPhrase: "Уют на максимум! В этом ты будешь выглядеть просто неотразимо! 🔥🧥",
+    items: generateItems("h", "Вариант", 8) 
+  },
+  jeans: { 
+    title: "Джинсы 👖", 
+    cover: "j1.webp", 
+    winPhrase: "Сидят как влитые (даже без примерки)! Главный хит твоего гардероба! 😎👖",
+    items: generateItems("j", "Джинсы", 3) 
+  },
   husbandPhoto: "husband.webp"
 };
 
@@ -131,6 +151,7 @@ function pickWinner(choice) {
 
 function renderCategoryWinner() {
   const win = state.champion;
+  const catData = data[state.currentCategory];
   const keys = Object.keys(state.winners);
   const allDone = keys.every(k => state.winners[k] !== null);
 
@@ -139,7 +160,7 @@ function renderCategoryWinner() {
     <div class="winner-box">
       <img src="${win.img}" class="winner-img" alt="${win.name}">
       <h2>${win.name}</h2>
-      <p class="phrase">В этих вещах ты будешь сиять как звездочка! ⭐</p>
+      <p class="phrase">${catData.winPhrase}</p>
     </div>
     <div>
       <button class="btn btn-secondary" onclick="renderHome()">К выбору категорий ⬅</button>
@@ -162,7 +183,7 @@ function renderGrandFinal() {
   }).join('');
 
   app.innerHTML = `
-    <h1>🎅 Новогодний лук Бубы готов!</h1>
+    <h1>Лук Бубы в Новом году готов!</h1>
     <p class="phrase">Эти вещи достойны тебя! ✨</p>
     <div class="collage-stage">
       <img src="${data.husbandPhoto}" class="collage-husband" alt="Буба">
